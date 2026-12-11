@@ -1,0 +1,9 @@
+Wannamia Store is an open-source, federated Android app store built for Wannamia OS and stock Android 8–16 with zero Google Play Services and zero ad tracking.
+
+Highlights:
+• Open Third-Party Stores & F-Droid v2 Support: Subscribe to any Ed25519-signed wannamia-store-v1 repository OR standard F-Droid index-v2.json repository by URL or wannamia:// / fdroidrepo:// deep link.
+• Cryptographic Verification: Verifies Ed25519 manifest signatures, SHA-256 APK checksums, and signing-certificate pinning across updates so no repository can hijack an installed app.
+• Dual-Mode Installer: Uses Android PackageInstaller.Session on stock Android and supports privileged installation automatically when pre-installed on Wannamia OS.
+• Wannamia OS Companion & OTA Updates: Inspects Wannamia OS status and checks system OTA builds for supported devices.
+• Launch Your Own Store: Developers and communities can spin up their own signed repositories and publish apps straight from the Publish tab.
+• F-Droid Edition: Works out-of-the-box without a mandatory account login; Wannlabs account sign-in is completely optional.

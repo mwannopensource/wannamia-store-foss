@@ -1,0 +1,1 @@
+Open federated app store for Wannamia OS & Android with F-Droid v2 support.

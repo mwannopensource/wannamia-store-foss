@@ -1,0 +1,32 @@
+Categories:
+  - App Store & Updater
+  - System
+License: MIT
+AuthorName: Wannlabs
+AuthorWebSite: https://wannlabs.com
+WebSite: https://store.wannlabs.com
+SourceCode: https://github.com/mwannopensource/wannamia-store-foss
+IssueTracker: https://github.com/mwannopensource/wannamia-store-foss/issues
+Changelog: https://github.com/mwannopensource/wannamia-store-foss/releases
+
+AutoName: Wannamia Store
+
+AntiFeatures:
+  NonFreeNet:
+    en-US: Default Wannamia Official Store catalog, Wannamia OS OTA checks, and optional Wannlabs account sign-in connect to Wannlabs servers at store.wannlabs.com and sb.getopensign.com. Any self-hosted wannamia-store-v1 or F-Droid index-v2.json repository works without an account.
+
+RepoType: git
+Repo: https://github.com/mwannopensource/wannamia-store-foss.git
+
+Builds:
+  - versionName: 1.1.0
+    versionCode: 2
+    commit: v1.1.0
+    subdir: app
+    gradle:
+      - fdroid
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags ^v[\d.]+$
+CurrentVersion: 1.1.0
+CurrentVersionCode: 2
