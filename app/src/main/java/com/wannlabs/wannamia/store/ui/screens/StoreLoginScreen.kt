@@ -115,7 +115,7 @@ fun StoreLoginScreen(
                 fontWeight = FontWeight.ExtraBold
             )
             Text(
-                text = "Sign in with your Wannlabs account to browse, install, and publish Emma-verified apps.",
+                text = "Sign in with your Wannlabs account to browse, install, and publish Olvie-verified apps.",
                 color = WannamiaColors.TextSecondary,
                 fontSize = 13.5.sp
             )

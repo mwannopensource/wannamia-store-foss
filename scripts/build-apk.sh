@@ -24,7 +24,7 @@ if [ -n "${WANNAMIA_KEYSTORE_PASSWORD:-}" ] && [ ! -f "$KEYSTORE" ]; then
     -dname "${WANNAMIA_CERT_DNAME:-CN=Wannamia Store, OU=Wannamia OS, O=Wannlabs, C=CA}"
 fi
 
-VERSION_NAME="1.1.0"
+VERSION_NAME="1.2.0"
 
 echo "==> Running Wannamia Store unit tests (directDebug & fdroidDebug)..."
 ./gradlew testDirectDebugUnitTest testFdroidDebugUnitTest --no-daemon

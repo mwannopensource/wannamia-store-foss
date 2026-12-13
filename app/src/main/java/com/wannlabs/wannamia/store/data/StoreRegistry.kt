@@ -73,7 +73,7 @@ class StoreRegistry(context: Context) {
         SubscribedStore(
             id = "official",
             name = "Wannamia Official Store",
-            description = "Official Wannlabs apps (Emma OS Shell, Mail, Calendar) & verified releases",
+            description = "Official Wannlabs apps (Olvie OS Shell, Mail, Calendar) & verified releases",
             publisher = "Wannlabs",
             indexUrl = "${getServerBaseUrl()}/stores/official/index.json",
             protocol = StoreProtocol.WANNAMIA_V1,

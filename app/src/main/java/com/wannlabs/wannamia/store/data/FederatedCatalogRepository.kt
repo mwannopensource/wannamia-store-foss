@@ -169,9 +169,9 @@ class FederatedCatalogRepository(private val httpClient: OkHttpClient) {
     fun builtinFallbackApps(): List<StoreApp> = listOf(
         StoreApp(
             packageName = "com.wannlabs.emma",
-            name = "Emma AI & OS Shell",
+            name = "Olvie AI & OS Shell",
             summary = "AI-native launcher, Control Center, voice assistant, dialer, SMS, camera, files & passkeys.",
-            description = "Core Wannamia OS shell powered by Wannlabs Emma. Runs with native system controls on Wannamia OS and full assistant mode on any Android phone.",
+            description = "Core Wannamia OS shell powered by Wannlabs Olvie. Runs with native system controls on Wannamia OS and full assistant mode on any Android phone.",
             category = "System",
             developer = "Wannlabs",
             license = "MIT",
@@ -180,18 +180,18 @@ class FederatedCatalogRepository(private val httpClient: OkHttpClient) {
             storeVerified = true,
             releases = listOf(
                 AppRelease(
-                    versionCode = 26,
-                    versionName = "1.15.0",
-                    apkUrl = "https://wannlabs.com/downloads/Wannlabs-Emma-1.15.0.apk",
-                    sha256 = "ff62482ad6938f7d47f51ac2962f43090ab55d924ce73be7761f1ebd9e51bb15",
-                    releaseNotes = "Circle to Search OCR, Control Center shade, double-tap screenshots & Wannamia OS support."
+                    versionCode = 30,
+                    versionName = "1.19.0",
+                    apkUrl = "https://wannlabs.com/downloads/Wannlabs-Olvie.apk",
+                    sha256 = "",
+                    releaseNotes = "Rebranded to Olvie across launcher, Assistant, Keyboard, Messages, Phone, Camera, AR Platform & Control Center."
                 )
             )
         ),
         StoreApp(
             packageName = "com.wannlabs.mail",
             name = "Wannlabs Mail",
-            summary = "Private email integrated with Wannlabs Mail & Emma AI.",
+            summary = "Private email integrated with Wannlabs Mail & Olvie AI.",
             category = "Communication",
             developer = "Wannlabs",
             license = "MIT",
@@ -209,7 +209,7 @@ class FederatedCatalogRepository(private val httpClient: OkHttpClient) {
         StoreApp(
             packageName = "com.wannlabs.calendar",
             name = "Wannlabs Calendar",
-            summary = "Smart scheduling synced with Emma voice & Wannamia Lock Screen.",
+            summary = "Smart scheduling synced with Olvie voice & Wannamia Lock Screen.",
             category = "Productivity",
             developer = "Wannlabs",
             license = "MIT",
