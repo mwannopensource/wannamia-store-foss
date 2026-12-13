@@ -300,6 +300,15 @@ class StoreViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    fun openAppInfo(packageName: String) {
+        installer.openAppInfo(getApplication(), packageName)
+    }
+
+    fun refreshInstalledApps() {
+        val installed = installer.inspectInstalledApps(getApplication())
+        _state.update { it.copy(installed = installed) }
+    }
+
     fun uninstallApp(packageName: String) {
         installer.requestUninstall(getApplication(), packageName)
     }

@@ -1,5 +1,7 @@
 package com.wannlabs.wannamia.store.ui.screens
 
+import android.os.Build
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -13,6 +15,7 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -32,6 +35,7 @@ fun AppDetailSheet(
     onDismiss: () -> Unit,
     onInstall: () -> Unit,
     onOpen: () -> Unit,
+    onOpenAppInfo: () -> Unit = {},
     onUninstall: () -> Unit
 ) {
     val latest = app.latestRelease
@@ -84,6 +88,39 @@ fun AppDetailSheet(
                         fontFamily = FontFamily.Monospace,
                         fontSize = 11.sp
                     )
+                }
+            }
+
+            if (installed != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                Surface(
+                    shape = RoundedCornerShape(12.dp),
+                    color = WannamiaColors.SurfaceWarm,
+                    border = BorderStroke(1.dp, WannamiaColors.Amber.copy(alpha = 0.4f)),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Column(
+                        modifier = Modifier.padding(10.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        Text(
+                            text = "GrapheneOS / Android 15+ Restricted Settings",
+                            color = WannamiaColors.Amber,
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.Bold
+                        )
+                        Text(
+                            text = "If Android blocks Default SMS, Phone, or Accessibility, open App Info → ⋮ (or bottom toggle) → Allow restricted settings.",
+                            color = WannamiaColors.TextSecondary,
+                            fontSize = 11.5.sp
+                        )
+                        OutlinedButton(
+                            onClick = onOpenAppInfo,
+                            shape = RoundedCornerShape(10.dp),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Text("Open App Info (Allow Restricted Settings)", fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                        }
+                    }
                 }
             }
 

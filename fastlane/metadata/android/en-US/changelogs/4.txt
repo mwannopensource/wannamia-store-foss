@@ -1,0 +1,3 @@
+- Fixed Android 14-16 & GrapheneOS Background Activity Launch (BAL) blocking APK install confirmation prompts by forwarding PendingInstallConfirmation to the foreground Activity with notification fallback.
+- Added PACKAGE_SOURCE_STORE & update ownership session parameters on Android 13+.
+- Added 1-tap "Open App Info (Allow Restricted Settings)" shortcut in App Details for GrapheneOS / Android 15+ apps.

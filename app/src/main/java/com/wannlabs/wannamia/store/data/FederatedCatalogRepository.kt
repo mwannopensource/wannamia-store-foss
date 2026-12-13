@@ -180,11 +180,11 @@ class FederatedCatalogRepository(private val httpClient: OkHttpClient) {
             storeVerified = true,
             releases = listOf(
                 AppRelease(
-                    versionCode = 30,
-                    versionName = "1.19.0",
+                    versionCode = 32,
+                    versionName = "1.21.0",
                     apkUrl = "https://wannlabs.com/downloads/Wannlabs-Olvie.apk",
                     sha256 = "",
-                    releaseNotes = "Rebranded to Olvie across launcher, Assistant, Keyboard, Messages, Phone, Camera, AR Platform & Control Center."
+                    releaseNotes = "GrapheneOS & Android 15/16 Enhanced Confirmation Mode recovery UX, 1-tap Allow Restricted Settings helper, Setup Wizard RoleManager fix & PACKAGE_SOURCE_STORE sessions."
                 )
             )
         ),

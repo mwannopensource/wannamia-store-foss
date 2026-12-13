@@ -80,6 +80,19 @@ class WannamiaPackageInstaller(private val httpClient: OkHttpClient) {
         context.startActivity(intent)
     }
 
+    /**
+     * Opens Android's App Info screen for [packageName] so GrapheneOS / Android 13-16 users
+     * can enable "Allow restricted settings" (for Default SMS, Phone, Accessibility, etc.) in 1 tap.
+     */
+    fun openAppInfo(context: Context, packageName: String): Boolean = runCatching {
+        val intent = Intent(
+            Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+            Uri.parse("package:$packageName")
+        ).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        context.startActivity(intent)
+        true
+    }.getOrDefault(false)
+
     suspend fun downloadAndInstall(
         context: Context,
         packageName: String,
@@ -170,12 +183,23 @@ class WannamiaPackageInstaller(private val httpClient: OkHttpClient) {
 
         runCatching {
             val installer = context.packageManager.packageInstaller
+            runCatching {
+                installer.mySessions.forEach { info ->
+                    if (!info.isActive) runCatching { installer.abandonSession(info.sessionId) }
+                }
+            }
             val params = PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL).apply {
                 setSize(apkFile.length())
                 setAppPackageName(packageName)
                 setInstallReason(PackageManager.INSTALL_REASON_USER)
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                     setRequireUserAction(PackageInstaller.SessionParams.USER_ACTION_NOT_REQUIRED)
+                }
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                    setPackageSource(PackageInstaller.PACKAGE_SOURCE_STORE)
+                }
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+                    runCatching { setRequestUpdateOwnership(true) }
                 }
             }
             val sessionId = installer.createSession(params)
@@ -199,5 +223,23 @@ class WannamiaPackageInstaller(private val httpClient: OkHttpClient) {
             withContext(Dispatchers.Main) { onProgress(1f) }
             InstallOutcome.Submitted
         }.getOrElse { InstallOutcome.Error(it.message ?: "PackageInstaller session failed") }
+    }
+
+    companion object {
+        const val SOURCE_UNSPECIFIED = 0
+        const val SOURCE_STORE = 2
+
+        fun resolveSessionPackageSource(apiLevel: Int): Int =
+            if (apiLevel >= 33) SOURCE_STORE else SOURCE_UNSPECIFIED
+
+        fun formatInstallFailure(status: Int, rawMessage: String): String = when (status) {
+            PackageInstaller.STATUS_FAILURE_BLOCKED ->
+                "Install blocked — on GrapheneOS / Android 15+, open Wannamia Store App Info → ⋮ → Allow restricted settings"
+            PackageInstaller.STATUS_FAILURE_CONFLICT -> "Signing conflict — uninstall existing copy first"
+            PackageInstaller.STATUS_FAILURE_ABORTED -> "Installation cancelled"
+            PackageInstaller.STATUS_FAILURE_STORAGE -> "Not enough storage space"
+            PackageInstaller.STATUS_FAILURE_INCOMPATIBLE -> "Incompatible with this Android version"
+            else -> rawMessage.trim().ifBlank { "Install failed (code $status)" }
+        }
     }
 }

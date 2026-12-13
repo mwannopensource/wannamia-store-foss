@@ -49,6 +49,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.lifecycleScope
+import com.wannlabs.wannamia.store.installer.InstallResultReceiver
 import com.wannlabs.wannamia.store.ui.StoreViewModel
 import com.wannlabs.wannamia.store.ui.screens.AppDetailSheet
 import com.wannlabs.wannamia.store.ui.screens.DiscoverScreen
@@ -58,6 +60,7 @@ import com.wannlabs.wannamia.store.ui.screens.StoresScreen
 import com.wannlabs.wannamia.store.ui.screens.UpdatesScreen
 import com.wannlabs.wannamia.store.ui.theme.WannamiaColors
 import com.wannlabs.wannamia.store.ui.theme.WannamiaStoreTheme
+import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
 
@@ -66,11 +69,27 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         intent?.dataString?.let { viewModel.handleDeepLink(it) }
+        lifecycleScope.launch {
+            InstallResultReceiver.pendingConfirmations.collect { pending ->
+                runCatching { startActivity(pending.confirmIntent) }
+            }
+        }
         setContent {
             WannamiaStoreTheme {
                 WannamiaStoreRoot(viewModel)
             }
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        InstallResultReceiver.foregroundActivityConsuming = true
+        viewModel.refreshInstalledApps()
+    }
+
+    override fun onPause() {
+        InstallResultReceiver.foregroundActivityConsuming = false
+        super.onPause()
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -240,6 +259,7 @@ private fun WannamiaStoreRoot(viewModel: StoreViewModel) {
                 onDismiss = { viewModel.selectApp(null) },
                 onInstall = { viewModel.installApp(app) },
                 onOpen = { viewModel.openInstalledApp(app.packageName) },
+                onOpenAppInfo = { viewModel.openAppInfo(app.packageName) },
                 onUninstall = { viewModel.uninstallApp(app.packageName) }
             )
         }

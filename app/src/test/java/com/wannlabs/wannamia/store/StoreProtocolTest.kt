@@ -133,4 +133,25 @@ class StoreProtocolTest {
         assertNull(StoreManifestParser.parseDeepLink("wannamia://add-store?url=http%3A%2F%2F127.0.0.1%3A8080%2Findex.json", allowLocalHttp = false))
         assertNull(StoreManifestParser.parseDeepLink("wannamia://add-store?url=http%3A%2F%2Fevil.example.com%2Findex.json", allowLocalHttp = false))
     }
+
+    @Test
+    fun installerDeclaresStorePackageSourceAndFormatsGrapheneBlockedError() {
+        assertEquals(
+            com.wannlabs.wannamia.store.installer.WannamiaPackageInstaller.SOURCE_UNSPECIFIED,
+            com.wannlabs.wannamia.store.installer.WannamiaPackageInstaller.resolveSessionPackageSource(32)
+        )
+        assertEquals(
+            com.wannlabs.wannamia.store.installer.WannamiaPackageInstaller.SOURCE_STORE,
+            com.wannlabs.wannamia.store.installer.WannamiaPackageInstaller.resolveSessionPackageSource(33)
+        )
+        assertEquals(
+            com.wannlabs.wannamia.store.installer.WannamiaPackageInstaller.SOURCE_STORE,
+            com.wannlabs.wannamia.store.installer.WannamiaPackageInstaller.resolveSessionPackageSource(36)
+        )
+        val blockedMsg = com.wannlabs.wannamia.store.installer.WannamiaPackageInstaller.formatInstallFailure(
+            android.content.pm.PackageInstaller.STATUS_FAILURE_BLOCKED,
+            ""
+        )
+        assertTrue(blockedMsg.contains("Allow restricted settings", ignoreCase = true))
+    }
 }
